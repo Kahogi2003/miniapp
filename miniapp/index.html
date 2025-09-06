@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Katalogue</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+    button {
+      display: block;
+      margin: 10px auto;
+      padding: 15px;
+      width: 200px;
+      border: none;
+      border-radius: 10px;
+      background: #0088cc;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #006699;
+    }
+  </style>
+</head>
+<body>
+  <h1>🛒 Choose a Product</h1>
+  <button onclick="buy('Product 1')">Buy Product 1</button>
+  <button onclick="buy('Product 2')">Buy Product 2</button>
+  <button onclick="buy('Product 3')">Buy Product 3</button>
+
+  <script>
+    let tg = window.Telegram.WebApp;
+    tg.expand();
+
+    function buy(product) {
+      tg.sendData(JSON.stringify({action: "buy", item: product}));
+    }
+  </script>
+</body>
+</html>
